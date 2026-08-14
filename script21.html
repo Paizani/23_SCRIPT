@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 21</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+
+        .caixa {
+            background: white;
+            padding: 20px;
+            max-width: 350px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        .linha {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        select {
+            padding: 4px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #343a40;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #23272b;
+        }
+
+        #res {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="caixa">
+        <h3>Perguntas do Crime</h3>
+        <div class="linha"><span>Telefonou para a vítima?</span> <select id="p1">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select></div>
+        <div class="linha"><span>Esteve no local do crime?</span> <select id="p2">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select></div>
+        <div class="linha"><span>Mora perto da vítima?</span> <select id="p3">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select></div>
+        <div class="linha"><span>Devia para a vítima?</span> <select id="p4">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select></div>
+        <div class="linha"><span>Já trabalhou com a vítima?</span> <select id="p5">
+                <option value="0">Não</option>
+                <option value="1">Sim</option>
+            </select></div>
+
+        <button onclick="julgar()">Ver Veredito</button>
+        <div id="res"></div>
+    </div>
+
+    <script>
+        function julgar() {
+            let pontos = 0;
+            pontos += parseInt(document.getElementById('p1').value);
+            pontos += parseInt(document.getElementById('p2').value);
+            pontos += parseInt(document.getElementById('p3').value);
+            pontos += parseInt(document.getElementById('p4').value);
+            pontos += parseInt(document.getElementById('p5').value);
+
+            let res = document.getElementById('res');
+
+            if (pontos === 5) { res.innerHTML = "Classificação: Assassino"; }
+            else if (pontos === 3 || pontos === 4) { res.innerHTML = "Classificação: Cúmplice"; }
+            else if (pontos === 2) { res.innerHTML = "Classificação: Suspeito"; }
+            else { res.innerHTML = "Classificação: Inocente"; }
+        }
+    </script>
+</body>
+
+</html>

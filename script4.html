@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversor de Variáveis</title>
+    <style>
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            text-align: left;
+            font-family: monospace; 
+            font-size: 15px;
+            color: #333;
+            display: none; 
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Inverter Valores</h2>
+        
+        <div class="input-group">
+            <label for="valorA">Variável A:</label>
+            <input type="number" id="valorA" placeholder="Ex: 5">
+        </div>
+
+        <div class="input-group">
+            <label for="valorB">Variável B:</label>
+            <input type="number" id="valorB" placeholder="Ex: 10">
+        </div>
+
+        <button onclick="inverterValores()">Inverter e Exibir</button>
+
+        <div id="resultado" class="resultado-box"></div>
+    </div>
+
+    <script>
+        function inverterValores() {
+            let a = parseInt(document.getElementById('valorA').value);
+            let b = parseInt(document.getElementById('valorB').value);
+            const caixaResultado = document.getElementById('resultado');
+
+           
+            if (isNaN(a) || isNaN(b)) {
+                caixaResultado.style.display = "block";
+                caixaResultado.style.backgroundColor = "#f8d7da";
+                caixaResultado.style.color = "#721c24";
+                caixaResultado.innerHTML = "Por favor, preencha ambos os campos.";
+                return;
+            }
+
+           
+            let antesA = a;
+            let antesB = b;
+
+           
+            let temporaria = a;
+            a = b;
+            b = temporaria;
+
+           
+            caixaResultado.style.display = "block"; 
+            caixaResultado.style.backgroundColor = "#e9ecef";
+            caixaResultado.style.color = "#333";
+            
+            caixaResultado.innerHTML = `
+                <strong>ANTES:</strong><br>
+                Variável A = ${antesA}<br>
+                Variável B = ${antesB}<br>
+                -------------------<br>
+                <strong>DEPOIS:</strong><br>
+                Variável A = ${a}<br>
+                Variável B = ${b}
+            `;
+        }
+    </script>
+
+</body>
+</html>

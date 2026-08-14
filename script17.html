@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Separador</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>17) Analisador de Unidades</h2>
+        
+        <label>Digite um número menor que 1000:</label>
+        <input type="number" id="numInput" placeholder="Ex: 326">
+
+        <button onclick="analisar()">Analisar Número</button>
+        <div id="res" class="resultado"></div>
+    </div>
+
+    <script>
+        function analisar() {
+            let numero = parseInt(document.getElementById('numInput').value);
+            let res = document.getElementById('res');
+
+            if (isNaN(numero) || numero >= 1000 || numero < 0) {
+                res.innerHTML = "Digite um número válido de 0 a 999.";
+                res.style.display = "block";
+                return;
+            }
+
+            res.style.display = "block";
+
+           
+            let centenas = Math.floor(numero / 100);
+            let resto = numero % 100;
+            let dezenas = Math.floor(resto / 10);
+            let unidades = resto % 10;
+
+            let textoCentena = "";
+            let textoDezena = "";
+            let textoUnidade = "";
+
+
+            if (centenas > 0) {
+                if (centenas === 1) { textoCentena = "1 centena"; } 
+                else { textoCentena = centenas + " centenas"; }
+            }
+
+            if (dezenas > 0) {
+                if (dezenas === 1) { textoDezena = "1 dezena"; } 
+                else { textoDezena = dezenas + " dezenas"; }
+            }
+
+            if (unidades > 0 || (centenas === 0 && dezenas === 0)) {
+                if (unidades === 1) { textoUnidade = "1 unidade"; } 
+                else { textoUnidade = unidades + " unidades"; }
+            }
+
+            
+            let final = "";
+
+            if (centenas > 0 && dezenas > 0 && unidades > 0) {
+                final = textoCentena + ", " + textoDezena + " e " + textoUnidade;
+            } else if (centenas > 0 && dezenas > 0) {
+                final = textoCentena + " e " + textoDezena;
+            } else if (centenas > 0 && unidades > 0) {
+                final = textoCentena + " e " + textoUnidade;
+            } else if (dezenas > 0 && unidades > 0) {
+                final = textoDezena + " e " + textoUnidade;
+            } else {
+                final = textoCentena + textoDezena + textoUnidade;
+            }
+
+            res.innerHTML = `${numero} = ${final}`;
+        }
+    </script>
+</body>
+</html>

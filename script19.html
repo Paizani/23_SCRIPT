@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 19 - Tipo de Número</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2d3748;
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 12px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        input:focus { border-color: #4299e1; outline: none; }
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+            transition: all 0.2s;
+        }
+        button:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgba(66, 153, 225, 0.4); }
+        .resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            border-radius: 4px;
+            color: #2b6cb0;
+            font-size: 16px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Analisador Numérico</h2>
+        <label>Digite um número qualquer:</label>
+        <input type="number" id="numInput" step="any" placeholder="Ex: 4.5 ou 12">
+        <button onclick="verificarTipo()">Analisar Número</button>
+        <div id="resTipo" class="resultado"></div>
+    </div>
+
+    <script>
+        function verificarTipo() {
+            let num = parseFloat(document.getElementById('numInput').value);
+            let res = document.getElementById('resTipo');
+            res.style.display = "block";
+
+            if (isNaN(num)) {
+                res.innerHTML = "⚠️ Por favor, digite um número.";
+                return;
+            }
+
+            if (num === Math.round(num)) {
+                res.innerHTML = `🧐 O número ${num} é <strong>INTEIRO</strong>.`;
+            } else {
+                res.innerHTML = `🧐 O número ${num} é <strong>DECIMAL</strong>.`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folha de Pagamento</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            color: #333;
+        }
+
+        td {
+            padding: 6px 0;
+        }
+
+        td:last-child {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .linha-total {
+            border-top: 2px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Folha de Pagamento</h2>
+        
+        <div class="input-group">
+            <label for="valorHora">Valor da Hora (R$):</label>
+            <input type="number" id="valorHora" step="0.01" placeholder="Ex: 50.00">
+        </div>
+
+        <div class="input-group">
+            <label for="qtdHoras">Horas Trabalhadas no Mês:</label>
+            <input type="number" id="qtdHoras" placeholder="Ex: 160">
+        </div>
+
+        <button onclick="calcularFolha()">Calcular Folha</button>
+
+        <div id="resultado" class="resultado-box"></div>
+    </div>
+
+    <script>
+        function calcularFolha() {
+            const valorHora = parseFloat(document.getElementById('valorHora').value);
+            const qtdHoras = parseFloat(document.getElementById('qtdHoras').value);
+            const caixaResultado = document.getElementById('resultado');
+
+            caixaResultado.style.display = "block";
+
+            if (isNaN(valorHora) || isNaN(qtdHoras) || valorHora <= 0 || qtdHoras <= 0) {
+                caixaResultado.style.backgroundColor = "#f8d7da";
+                caixaResultado.innerHTML = "<span style='color: #721c24; font-weight: bold;'>Por favor, preencha os dados corretamente.</span>";
+                return;
+            }
+
+            const salarioBruto = valorHora * qtdHoras;
+            
+            let taxaIR = 0;
+            if (salarioBruto <= 2112) {
+                taxaIR = 0;
+            } else if (salarioBruto <= 2826.65) {
+                taxaIR = 7.5;
+            } else if (salarioBruto <= 3751.05) {
+                taxaIR = 15;
+            } else if (salarioBruto <= 4664.68) {
+                taxaIR = 22.5;
+            } else {
+                taxaIR = 27.5;
+            }
+
+            const descontoIR = salarioBruto * (taxaIR / 100);
+            const descontoSindicato = salarioBruto * 0.03;
+            const fgts = salarioBruto * 0.11;
+            
+            const totalDescontos = descontoIR + descontoSindicato;
+            const salarioLiquido = salarioBruto - totalDescontos;
+
+            caixaResultado.style.backgroundColor = "#e9ecef";
+
+            caixaResultado.innerHTML = `
+                <table>
+                    <tr>
+                        <td>Salário Bruto: (${valorHora.toFixed(2)} * ${qtdHoras})</td>
+                        <td>R$ ${salarioBruto.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td>IR (${taxaIR}%)</td>
+                        <td>R$ ${descontoIR.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td>Sindicato (3%)</td>
+                        <td>R$ ${descontoSindicato.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td>FGTS (11%)</td>
+                        <td>R$ ${fgts.toFixed(2)}</td>
+                    </tr>
+                    <tr class="linha-total">
+                        <td>Total de descontos</td>
+                        <td>R$ ${totalDescontos.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Salário Líquido</strong></td>
+                        <td><strong>R$ ${salarioLiquido.toFixed(2)}</strong></td>
+                    </tr>
+                </table>
+            `;
+        }
+    </script>
+
+</body>
+</html>

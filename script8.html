@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reajuste Salarial</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 15px;
+            color: #333;
+            display: none;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Reajuste</h2>
+        
+        <div class="input-group">
+            <label for="salarioInput">Salário Atual (R$):</label>
+            <input type="number" id="salarioInput" step="0.01" placeholder="Ex: 1500.00">
+        </div>
+
+        <button onclick="calcularReajuste()">Calcular Aumento</button>
+
+        <div id="resultado" class="resultado-box"></div>
+    </div>
+
+    <script>
+        function calcularReajuste() {
+            const salarioAtual = parseFloat(document.getElementById('salarioInput').value);
+            const caixaResultado = document.getElementById('resultado');
+
+            caixaResultado.style.display = "block";
+
+            if (isNaN(salarioAtual) || salarioAtual < 0) {
+                caixaResultado.style.backgroundColor = "#f8d7da";
+                caixaResultado.style.color = "#721c24";
+                caixaResultado.innerHTML = "Por favor, insira um salário válido.";
+                return;
+            }
+
+            let percentual = 0;
+
+            if (salarioAtual <= 1480) {
+                percentual = 20;
+            } else if (salarioAtual <= 1900) {
+                percentual = 15;
+            } else if (salarioAtual <= 2500) {
+                percentual = 10;
+            } else {
+                percentual = 5;
+            }
+
+            const valorAumento = salarioAtual * (percentual / 100);
+            const novoSalario = salarioAtual + valorAumento;
+
+            caixaResultado.style.backgroundColor = "#e9ecef";
+            caixaResultado.style.color = "#333";
+
+            caixaResultado.innerHTML = `
+                <strong>Salário antes do reajuste:</strong> R$ ${salarioAtual.toFixed(2)}<br>
+                <strong>Percentual aplicado:</strong> ${percentual}%<br>
+                <strong>Valor do aumento:</strong> R$ ${valorAumento.toFixed(2)}<br>
+                <strong>Novo salário reajustado:</strong> R$ ${novoSalario.toFixed(2)}
+            `;
+        }
+    </script>
+
+</body>
+</html>

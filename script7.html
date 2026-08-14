@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Turno</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #343a40;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #343a40;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #23272b;
+        }
+
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Qual é o seu turno?</h2>
+        
+        <div class="input-group">
+            <label for="turnoInput">Digite seu turno (M / V / N):</label>
+            <input type="text" id="turnoInput" maxlength="1" placeholder="M, V ou N">
+        </div>
+
+        <button onclick="verificarTurno()">Confirmar</button>
+
+        <div id="resultado" class="resultado-box"></div>
+    </div>
+
+    <script>
+        function verificarTurno() {
+            const turno = document.getElementById('turnoInput').value.toUpperCase().trim();
+            const caixaResultado = document.getElementById('resultado');
+
+            caixaResultado.style.display = "block";
+
+            if (turno === 'M') {
+                caixaResultado.style.backgroundColor = "#fff3cd";
+                caixaResultado.style.color = "#856404";
+                caixaResultado.innerText = "Bom Dia!";
+            } 
+            else if (turno === 'V') {
+                caixaResultado.style.backgroundColor = "#e2e3e5";
+                caixaResultado.style.color = "#383d41";
+                caixaResultado.innerText = "Boa Tarde!";
+            } 
+            else if (turno === 'N') {
+                caixaResultado.style.backgroundColor = "#cce5ff";
+                caixaResultado.style.color = "#004085";
+                caixaResultado.innerText = "Boa Noite!";
+            } 
+            else {
+                caixaResultado.style.backgroundColor = "#f8d7da";
+                caixaResultado.style.color = "#721c24";
+                caixaResultado.innerText = "Valor Inválido!";
+            }
+        }
+    </script>
+
+</body>
+</html>

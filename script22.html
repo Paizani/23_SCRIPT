@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Posto de Gasolina</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+
+        .caixa {
+            background: white;
+            padding: 20px;
+            max-width: 300px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #6f42c1;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a34a1;
+        }
+
+        #res {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="caixa">
+        <h3>Posto de Combustível</h3>
+        <label>Litros vendidos:</label>
+        <input type="number" id="litros" step="any">
+        <label>Tipo de Combustível:</label>
+        <select id="tipo">
+            <option value="A">A - Álcool</option>
+            <option value="G">G - Gasolina</option>
+        </select>
+        <button onclick="calcular()">Calcular Total</button>
+        <div id="res"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            let litros = parseFloat(document.getElementById('litros').value);
+            let tipo = document.getElementById('tipo').value;
+            let res = document.getElementById('res');
+
+            if (isNaN(litros) || litros <= 0) {
+                res.innerHTML = "Digite uma quantidade válida!";
+                return;
+            }
+
+            let total = 0;
+
+            if (tipo === "A") {
+                if (litros <= 20) {
+                    total = litros * (4.39 - (4.39 * 0.03));
+                } else {
+                    total = litros * (4.39 - (4.39 * 0.05));
+                }
+            }
+
+            if (tipo === "G") {
+                if (litros <= 20) {
+                    total = litros * (6.79 - (6.79 * 0.04));
+                } else {
+                    total = litros * (6.79 - (6.79 * 0.06));
+                }
+            }
+
+            res.innerHTML = "Total a pagar: R$ " + total.toFixed(2);
+        }
+    </script>
+</body>
+
+</html>

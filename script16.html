@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Par ou Ímpar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #2c5282;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #edf2f7;
+            border-left: 4px solid #2b6cb0;
+            color: #2b6cb0;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>16) Par ou Ímpar</h2>
+        <div class="campo">
+            <label for="numInput">Digite um número inteiro:</label>
+            <input type="number" id="numInput" placeholder="Ex: 7">
+        </div>
+        <button onclick="verificarParImpar()">Verificar Número</button>
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <script>
+        function verificarParImpar() {
+            let num = parseInt(document.getElementById('numInput').value);
+            let res = document.getElementById('resultado');
+
+            if (isNaN(num)) {
+                res.innerHTML = "Por favor, digite um número inteiro.";
+                res.style.display = "block";
+                return;
+            }
+
+            res.style.display = "block";
+
+            if (num % 2 === 0) {
+                res.innerHTML = `O número ${num} é <strong>PAR</strong>.`;
+            } else {
+                res.innerHTML = `O número ${num} é <strong>ÍMPAR</strong>.`;
+            }
+        }
+    </script>
+</body>
+</html>

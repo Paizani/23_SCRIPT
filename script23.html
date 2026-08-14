@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa da Quitanda</title>
+    <style>
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #27ae60;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #219653;
+        }
+
+        .resultado {
+            margin-top: 24px;
+            padding: 15px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #27ae60;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .resultado p {
+            margin: 6px 0;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+
+        .destaque {
+            font-weight: bold;
+            font-size: 18px;
+            color: #27ae60 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Caixa de Frutas</h2>
+        
+        <div class="input-group">
+            <label for="morango">Morangos (Kg):</label>
+            <input type="number" id="morango" min="0" step="0.1" placeholder="Ex: 3.5">
+        </div>
+
+        <div class="input-group">
+            <label for="maca">Maçãs (Kg):</label>
+            <input type="number" id="maca" min="0" step="0.1" placeholder="Ex: 6.0">
+        </div>
+
+        <button onclick="calcularTotal()">Calcular Valor</button>
+
+        <div id="resultado" class="resultado">
+            <p>Peso Total: <span id="resPeso">0</span> Kg</p>
+            <p id="resDesconto" style="color: #e67e22; font-weight: bold; display: none;">¡Desconto de 10% aplicado!</p>
+            <p class="destaque">Total a pagar: R$ <span id="resPreco">0.00</span></p>
+        </div>
+    </div>
+
+    <script>
+      
+        function calcularTotal() {
+         
+            const morangoKg = parseFloat(document.getElementById('morango').value) || 0;
+            const macaKg = parseFloat(document.getElementById('maca').value) || 0;
+
+            let precoMorango = 0;
+            let precoMaca = 0;
+
+           
+            if (morangoKg <= 5) {
+                precoMorango = morangoKg * 24.00;
+            } else {
+                precoMorango = morangoKg * 20.00;
+            }
+
+           
+            if (macaKg <= 5) {
+                precoMaca = macaKg * 14.80;
+            } else {
+                precoMaca = macaKg * 12.40;
+            }
+
+            const totalPeso = morangoKg + macaKg;
+            let valorTotal = precoMorango + precoMaca;
+            let ganhouDesconto = false;
+
+          
+            if (totalPeso > 12 || valorTotal > 180.00) {
+                valorTotal = valorTotal * 0.90;
+                ganhouDesconto = true;
+            }
+
+           
+            document.getElementById('resPeso').innerText = totalPeso.toFixed(2);
+            document.getElementById('resPreco').innerText = valorTotal.toFixed(2);
+            
+            
+            const avisoDesconto = document.getElementById('resDesconto');
+            if (ganhouDesconto) {
+                avisoDesconto.style.display = 'block';
+            } else {
+                avisoDesconto.style.display = 'none';
+            }
+
+           
+            document.getElementById('resultado').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

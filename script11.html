@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Média</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 5px solid #007bff;
+            text-align: left;
+            display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Calculadora de Média</h2>
+        
+        <label for="nota1">Nota Parcial 1:</label>
+        <input type="number" id="nota1" min="0" max="10" step="0.1" placeholder="Ex: 8.5">
+
+        <label for="nota2">Nota Parcial 2:</label>
+        <input type="number" id="nota2" min="0" max="10" step="0.1" placeholder="Ex: 7.0">
+
+        <button onclick="calcularMedia()">Calcular Resultado</button>
+
+        <div id="resultado" class="resultado">
+            </div>
+    </div>
+
+    <script>
+        function calcularMedia() {
+            // 1. Lê as duas notas parciais digitadas nos campos input
+            let n1 = parseFloat(document.getElementById("nota1").value);
+            let n2 = parseFloat(document.getElementById("nota2").value);
+
+            // Validação para garantir que digitaram números corretos
+            if (isNaN(n1) || isNaN(n2) || n1 < 0 || n1 > 10 || n2 < 0 || n2 > 10) {
+                alert("Por favor, digite notas válidas entre 0 e 10.");
+                return;
+            }
+
+           
+            let media = (n1 + n2) / 2;
+
+         
+            let conceito = "";
+            let situacao = "";
+
+         
+            if (media >= 9.0 && media <= 10.0) {
+                conceito = "A";
+            } else if (media >= 7.5 && media < 9.0) {
+                conceito = "B";
+            } else if (media >= 6.0 && media < 7.5) {
+                conceito = "C";
+            } else if (media >= 4.0 && media < 6.0) {
+                conceito = "D";
+            } else if (media >= 0.0 && media < 4.0) {
+                conceito = "E";
+            }
+
+           
+            if (conceito === "A" || conceito === "B" || conceito === "C") {
+                situacao = "APROVADO";
+            } else {
+                situacao = "REPROVADO";
+            }
+
+            let divResultado = document.getElementById("resultado");
+            divResultado.style.display = "block";
+            divResultado.innerHTML = `
+                <strong>Notas:</strong> ${n1.toFixed(1)} e ${n2.toFixed(1)}<br>
+                <strong>Média:</strong> ${media.toFixed(1)}<br>
+                <strong>Conceito:</strong> ${conceito}<br>
+                <strong>Situação:</strong> ${situacao}
+            `;
+
+         
+            alert(`Notas: ${n1.toFixed(1)} e ${n2.toFixed(1)}\nMédia: ${media.toFixed(1)}\nConceito: ${conceito}\nSituação: ${situacao}`);
+        }
+    </script>
+
+</body>
+</html>

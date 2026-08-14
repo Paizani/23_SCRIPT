@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ano Bissexto</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #d69e2e;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #b7791f;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #fefcbf;
+            border-left: 4px solid #d69e2e;
+            color: #744210;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>14) Ano Bissexto</h2>
+        <div class="campo">
+            <label for="anoInput">Informe o ano:</label>
+            <input type="number" id="anoInput" placeholder="Ex: 2024">
+        </div>
+        <button onclick="verificarBissexto()">Verificar Ano</button>
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <script>
+        function verificarBissexto() {
+            let ano = parseInt(document.getElementById('anoInput').value);
+            let res = document.getElementById('resultado');
+
+            if (isNaN(ano)) {
+                res.innerHTML = "Por favor, digite um ano válido.";
+                res.style.display = "block";
+                return;
+            }
+
+            res.style.display = "block";
+
+            if ((ano % 4 === 0 && ano % 100 !== 0) || (ano % 400 === 0)) {
+                res.innerHTML = `O ano ${ano} <strong>é BISSEXTO</strong>.`;
+            } else {
+                res.innerHTML = `O ano ${ano} <strong>NÃO é bissexto</strong>.`;
+            }
+        }
+    </script>
+</body>
+</html>

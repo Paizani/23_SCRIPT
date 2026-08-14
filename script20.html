@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 20</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+
+        .caixa {
+            background: white;
+            padding: 20px;
+            max-width: 300px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #bd2130;
+        }
+
+        #res {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="caixa">
+        <h3>Calculadora</h3>
+        <input type="number" id="n1" step="any" placeholder="Número 1">
+        <input type="number" id="n2" step="any" placeholder="Número 2">
+        <select id="op">
+            <option value="+">Somar (+)</option>
+            <option value="-">Subtrair (-)</option>
+            <option value="*">Multiplicar (*)</option>
+            <option value="/">Dividir (/)</option>
+        </select>
+        <button onclick="calcular()">Calcular</button>
+        <div id="res">Preencha e calcule.</div>
+    </div>
+
+    <script>
+        function calcular() {
+            let n1 = parseFloat(document.getElementById('n1').value);
+            let n2 = parseFloat(document.getElementById('n2').value);
+            let op = document.getElementById('op').value;
+            let res = document.getElementById('res');
+
+            if (isNaN(n1) || isNaN(n2)) {
+                res.innerHTML = "Digite os dois números!";
+                return;
+            }
+
+            let resultado = 0;
+            if (op === "+") resultado = n1 + n2;
+            if (op === "-") resultado = n1 - n2;
+            if (op === "*") resultado = n1 * n2;
+            if (op === "/") resultado = n1 / n2;
+
+            let parImpar = (resultado % 2 === 0) ? "Par" : "Ímpar";
+            let posNeg = (resultado >= 0) ? "Positivo" : "Negativo";
+            let intDec = (resultado === Math.round(resultado)) ? "Inteiro" : "Decimal";
+
+            res.innerHTML = `Resultado: ${resultado} <br>
+                             É: ${parImpar} <br>
+                             É: ${posNeg} <br>
+                             É: ${intDec}`;
+        }
+    </script>
+</body>
+
+</html>

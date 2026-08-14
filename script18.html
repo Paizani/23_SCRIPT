@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 18 - Caixa Eletrônico</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        h2 {
+            color: #1a365d;
+            margin-top: 0;
+            font-size: 24px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 12px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: #3182ce;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #3182ce, #2b6cb0);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(49, 130, 206, 0.3);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        button:hover {
+            box-shadow: 0 6px 12px rgba(49, 130, 206, 0.4);
+            transform: translateY(-1px);
+        }
+        button:active {
+            transform: translateY(1px);
+        }
+        .resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f7fafc;
+            border-left: 4px solid #3182ce;
+            border-radius: 4px;
+            color: #2d3748;
+            font-size: 15px;
+            font-weight: 500;
+            display: none;
+            line-height: 1.6;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>ATM Caixa Eletrônico</h2>
+        <label>Valor do Saque (R$ 10 a R$ 900):</label>
+        <input type="number" id="valorSaque" placeholder="Quanto deseja sacar?">
+        <button onclick="sacar()">Realizar Saque</button>
+        <div id="resSaque" class="resultado"></div>
+    </div>
+
+    <script>
+        function sacar() {
+            let valor = parseInt(document.getElementById('valorSaque').value);
+            let res = document.getElementById('resSaque');
+            res.style.display = "block";
+
+            if (isNaN(valor) || valor < 10 || valor > 900) {
+                res.innerHTML = "❌ Valor inválido! Digite entre R$ 10 e R$ 900.";
+                return;
+            }
+            if (valor % 10 !== 0) {
+                res.innerHTML = "❌ Valor indisponível. Apenas notas de 10, 20, 50 e 100 reais.";
+                return;
+            }
+
+            let notas100 = Math.floor(valor / 100);
+            valor = valor % 100;
+            let notas50 = Math.floor(valor / 50);
+            valor = valor % 50;
+            let notas20 = Math.floor(valor / 20);
+            valor = valor % 20;
+            let notas10 = Math.floor(valor / 10);
+
+            let textoFinal = "<strong>💵 Notas fornecidas:</strong><br>";
+            if (notas100 > 0) textoFinal += `• ${notas100} nota(s) de R$ 100<br>`;
+            if (notas50 > 0) textoFinal += `• ${notas50} nota(s) de R$ 50<br>`;
+            if (notas20 > 0) textoFinal += `• ${notas20} nota(s) de R$ 20<br>`;
+            if (notas10 > 0) textoFinal += `• ${notas10} nota(s) de R$ 10<br>`;
+
+            res.innerHTML = textoFinal;
+        }
+    </script>
+</body>
+</html>

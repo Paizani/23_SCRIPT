@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Validador de Data</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+        .campo {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #4c51bf;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #434190;
+        }
+        .resultado {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e0e7ff;
+            border-left: 4px solid #4c51bf;
+            color: #434190;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>15) Validador de Data</h2>
+        <div class="campo">
+            <label for="dataInput">Digite uma data:</label>
+            <input type="text" id="dataInput" placeholder="dd/mm/aaaa">
+        </div>
+        <button onclick="validarData()">Validar Data</button>
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <script>
+        function validarData() {
+            let dataStr = document.getElementById('dataInput').value.trim();
+            let res = document.getElementById('resultado');
+            let partes = dataStr.split('/');
+            
+            res.style.display = "block";
+
+            if (partes.length !== 3) {
+                res.innerHTML = "Formato incorreto! Use o formato dd/mm/aaaa.";
+                return;
+            }
+
+            let dia = parseInt(partes[0]);
+            let mes = parseInt(partes[1]);
+            let ano = parseInt(partes[2]);
+
+            if (isNaN(dia) || isNaN(mes) || isNaN(ano) || mes < 1 || mes > 12 || ano < 1) {
+                res.innerHTML = "Data inválida!";
+                return;
+            }
+
+            let diasNoMes = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+           
+            if ((ano % 4 === 0 && ano % 100 !== 0) || (ano % 400 === 0)) {
+                diasNoMes[1] = 29;
+            }
+
+            if (dia > 0 && dia <= diasNoMes[mes - 1]) {
+                res.innerHTML = `A data ${dataStr} é <strong>VÁLIDA</strong>.`;
+            } else {
+                res.innerHTML = `A data ${dataStr} é <strong>INVÁLIDA</strong>.`;
+            }
+        }
+    </script>
+</body>
+</html>

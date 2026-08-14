@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia da Semana</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #fd7e14;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #fd7e14;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #e46a07;
+        }
+
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Dia da Semana</h2>
+        
+        <div class="input-group">
+            <label for="diaInput">Digite um número (1 a 7):</label>
+            <input type="number" id="diaInput" min="1" max="7" placeholder="Ex: 1">
+        </div>
+
+        <button onclick="verificarDia()">Verificar</button>
+
+        <div id="resultado" class="resultado-box"></div>
+    </div>
+
+    <script>
+        function verificarDia() {
+            const numero = parseInt(document.getElementById('diaInput').value);
+            const caixaResultado = document.getElementById('resultado');
+
+            caixaResultado.style.display = "block";
+            caixaResultado.style.backgroundColor = "#e9ecef";
+            caixaResultado.style.color = "#333";
+
+            switch (numero) {
+                case 1:
+                    caixaResultado.innerText = "Domingo";
+                    break;
+                case 2:
+                    caixaResultado.innerText = "Segunda-feira";
+                    break;
+                case 3:
+                    caixaResultado.innerText = "Terça-feira";
+                    break;
+                case 4:
+                    caixaResultado.innerText = "Quarta-feira";
+                    break;
+                case 5:
+                    caixaResultado.innerText = "Quinta-feira";
+                    break;
+                case 6:
+                    caixaResultado.innerText = "Sexta-feira";
+                    break;
+                case 7:
+                    caixaResultado.innerText = "Sábado";
+                    break;
+                default:
+                    caixaResultado.style.backgroundColor = "#f8d7da";
+                    caixaResultado.style.color = "#721c24";
+                    caixaResultado.innerText = "Valor inválido";
+            }
+        }
+    </script>
+
+</body>
+</html>
